@@ -1022,3 +1022,78 @@ A conforming implementation demonstrates, with real PostgreSQL and conforming pr
 ### Outstanding reconciliation
 
 Unpublished providers, depended on through the ports above: a general IAM `resolveCaller`/`decide`, Verification, Workflow, a general Scheduler registration, Search, Integrations connectivity, Localisation and Export. Published consumer ports not yet confirmed by their owners: each row of *Adapting consumer ports*. Consumers that declare a Legal Compliance dependency and publish no receiving type reconcile against this contract when they next change.
+
+## Storage disposal and hold qualification (Files 2)
+
+The existing ConstraintQuery/QualifiedConstraint supplies the required legal projection for Storage, including true installation scope. Query exact source object/resource, owner, operation dispose/restrict/recover, current qualified instant, activity, applicable jurisdiction and current fact evidence. Only permitted or positively established not-applicable with complete current coverage, holdActive false, no conflicting restriction and effective interval covering effect maps to holdOutcome clear; restrictions or active hold map held/blocked, unknown, stale or missing coverage maps unknown. Effective.end bounds validity. Preserve reference, revision, rule/hold refs and applicable retention/requirement evidence; sources translate retentionBounds against qualified reference date, never against guessed dates. DisposalInstruction remains source-owned, must bind same object, operation and current policy revision, validate procedure/evidence and both Privacy and Legal Compliance constraints. Legal Compliance does not order object removal or certify erasure; Storage returns qualified stages; owner reconciles independent backups and restoration exclusions. A release of hold is not disposal authorisation by itself. Prior consumer facets unchanged.
+
+
+## Policy custodian binding (compatibility 1)
+
+Policy's approved owner boundary includes source-authenticated custodial dispositions, including qualified hold and release. Legal Compliance is the specialist authority, not the owner of Policy's records. Dispatched instructions use Policy's existing applyCustodialInstruction; its input/output shapes are shared as structural target types only:
+
+~~~ts
+import type { CustodialInstruction, Disposition as PolicyDisposition, Result } from '@nuxt-layers/policy'
+export interface PolicyCustodian<C> {
+  applyCustodialInstruction(c:C,input:CustodialInstruction):Promise<Result<PolicyDisposition>>
+}
+~~~
+
+Map the qualified hold or release to the exact scoped Policy record/revision. instructionId identifies the stable source instruction and revision, issuer identifies the authenticated Legal Compliance source, issuerEvidence is the current qualified decision reference, basis is the scoped hold/disposition authority reference, and expiresAt only caps valid instruction use; it never silently releases an existing hold. Release must identify the original instruction and current authority. Only applied with the matching receipt confirms Policy's local enforcement; restricted, refused and unknown retain a gap. No source legal assertion or browser status overrides local scope, rule, record revision or evidence checks.
+
+For archive/erase involving irreversible disposal, use the existing native reservation/admission/receipt interfaces. Policy supplies its local fence, exact target/revision, constraint revision, dispositionAuthority, action and stable requestId through DispositionBinding; use reserveDisposition, admitDisposition, cancelDisposition and recordDispositionReceipt as specified above. Legal Compliance independently verifies the scope and current constraints; Policy holds its owner-local fence through the admitted action and records the outcome before retrying. A hold/release message is not authority to destroy; expired, superseded, unqualified or intersecting unadmitted reservation refuses destruction. No synchronous reverse call to a Policy mutation, no claim of distributed atomicity. Source authority does not require a reverse package import; the trusted host binds the independently available reservation contract for the selected destructive mode only. Policy native reads/evaluation and non-destructive operations remain independent.
+
+## Scheduler target binding
+
+Extend the existing scope-capable TransportLegalFacet operation semantics to Scheduler, without changing Booking or MQ signatures. Legal's general qualified constraint operation receives exactly the Scheduler subject/resource, current verified installation/tenant and owner group where applicable, action, purpose, policy/source revision, operation identity, qualified time, and required evidence. The same existing version-1 qualification envelope and explicit restrictions/holds/retention/procedure references apply; no fabricated tenant for installation-owned records. A permitted or verified not-applicable result qualifies only the matching legal constraint, not access or procedure; restricted, incomplete, unknown, disputed, stale or held results forbid affected effect or disposition until independently resolved. Caller must enforce all applicable conditions, and retain only permitted references. LegalTask contributions use Scheduler general Contribution, preserve unchanged name/every/run(signal); the owner supplies verified source checks and maps Invocation.signal to run, interprets elapsed ISO duration under Scheduler's bounded syntax, retains owner checkpoints, and classifies definitive technical outcomes. Unknown/ambiguous failure remains unknown. No host domain logic or reverse source query. This is target-only reconciliation.
+
+```ts
+interface SchedulerLegalFacet {
+  qualifySchedulerConstraint(c:TransportContext,input:TransportBinding & {at:string;authorities:readonly TransportRef[]}):Promise<TransportQualification<{disposition:'permitted'|'restricted'|'not-applicable';holdActive:boolean;holds:readonly TransportRef[];obligations:readonly TransportRef[]}>>
+}
+```
+This target alias projects the same Legal Compliance qualification engine and scope/operation binding as qualifyTransportConstraint; for disposition subject to a reservation use the existing reserve/admit/record disposition lifecycle with exact Scheduler target/action, never treat qualification as permission to bypass a required reservation. All existing public methods remain unchanged.
+
+
+## Privacy legal qualification binding (target, additive)
+
+The existing qualified-constraint, rule-qualification and hold-instruction contracts provide this server-only projection from the composed Legal Compliance service. The consumer binds the projection to its LegalPort. It uses the same qualified assessment and hold records; no new policy engine or HTTP route. Map scope/controller/activity/operation/jurisdictions/categories/purpose/effective time/recipient and evidence to the actual qualified assessment and constraint query. All inputs must be currently attributed; unknown, obsolete, disputed or incomplete coverage returns unknown, not permissive/non-applicable. Deadline and retention bounds are absolute UTC instants calculated by Legal Compliance from the applicable jurisdiction, trigger and qualified rule (including lawful pauses/extensions); if a required fact is missing refuse qualification. Rule references and exceptions name the actual current legal requirements; a condition does not itself grant IAM or procedure authority. A verified empty hold list is permitted only after complete current coverage of the exact custodian target and disposition. A hold projection contains Legal Compliance's instruction only, not Privacy's owner enforcement state. Release of one hold does not release another. Apply the existing disposition reservation/admit/receipt contract with the actual custodian's fence and restriction ordering for irreversible effect; never infer effect from reservation, due date or absence of response.
+
+The following structural types are owned by this provider's public contract and need no reverse dependency on Privacy. Bind the declared facet to Privacy's matching consumer port. No context field is a credential: re-establish and check registered caller/workload, precise purpose, scope, resource, revision and expiry at the provider boundary. Reference revision is source-owned and opaque; UTC time is canonical. A verified result establishes only the observed provider fact (including verified negative states); expired, incomplete or contradictory results cannot support positive downstream use. All proposed exports are target specifications and do not claim implementation, operational acceptance or release. Existing signatures and compatibility versions remain unchanged; no alternate production fallback.
+
+```ts
+export namespace PrivacyBinding {
+  export type Identifier = string
+  export type Instant = string
+  export type Scope = { installationId: Identifier; kind: 'installation' }
+    | { installationId: Identifier; kind: 'tenant'; tenantId: Identifier; ownerGroupId: Identifier }
+  export type SourceRef = { owner: string; type: string; id: Identifier; scope: Scope; revision?: string }
+  export type Authority = { scope: Scope; controller: SourceRef; actor: SourceRef;
+    purpose: string; assurance?: SourceRef; correlationId: Identifier; deadline: Instant;
+    kind: 'person'|'representative'|'guest'|'workload'|'public-intake'; proof?: SourceRef }
+  export type ExternalResult<T> = { status:'verified'; value:T; source:SourceRef;
+    observedAt:Instant; validUntil:Instant; revision:string } |
+    { status:'refused'|'unknown'|'unavailable'; code:string }
+  export type CopyKind = 'live'|'replica'|'index'|'cache'|'backup'|'processor'
+  export type TargetScope = { subject?: SourceRef; subjectClass?: string; activityRef: SourceRef;
+    categories: readonly string[]; targets: readonly SourceRef[]; copyKinds: readonly CopyKind[] }
+  export type Disposition = 'review'|'retain'|'restrict'|'anonymise'|'erase'
+  export type LegalRequest = { controller:SourceRef; activity:SourceRef; operation:string;
+    jurisdictions:readonly SourceRef[]; categories:readonly string[]; purpose:string;
+    effectiveAt:Instant; evidence:readonly SourceRef[]; target?:TargetScope; recipient?:SourceRef;
+  receivedAt?:Instant; triggerAt?:Instant; deadlineChange?:SourceRef }
+  export type LegalQualification = { permitted:'permitted'|'restricted'|'not-applicable';
+    conditions:readonly SourceRef[]; prohibitions:readonly SourceRef[];
+    exceptions:readonly SourceRef[]; procedureRefs:readonly SourceRef[];
+    deadline?:Instant; earliestRetention?:Instant; latestRetention?:Instant; reviewAt?:Instant }
+  export type QualifiedHold = {ruleRef:SourceRef; ownerRef:SourceRef; targetScope:TargetScope;
+    instructionRef:SourceRef; startAt:Instant; reviewAt:Instant; releasedAt?:Instant}
+  export interface LegalPort {
+    qualify(c:Authority,x:LegalRequest):Promise<ExternalResult<LegalQualification>>
+    holds(c:Authority,x:{target:TargetScope; action:Disposition; at:Instant}):
+      Promise<ExternalResult<readonly QualifiedHold[]>>
+  }
+}
+```
+
+The composed provider exposes the matching PrivacyBinding interface via its server-only `privacy` facet (or typed binding adapter for direct-source composition). Only authorised registered owner operations are admitted. Provider-specific data and receipts remain provider-owned; mapping must preserve all negative and uncertain outcomes. Independent substitutes assert exact reference/scope/identity, refusal, stale/unknown evidence and idempotency where applicable; production activation requires accepted compatible implementation and evidence.
