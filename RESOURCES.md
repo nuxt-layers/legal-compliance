@@ -61,45 +61,45 @@ Normative.
 
 Informative record of what [CONTRACT.md](CONTRACT.md) was reconciled against. Software dependencies themselves follow ADR-0008.
 
-| Entry | Reviewed commit | Verified reference |
-|---|---|---|
-| authorisation | `606578c0c4dfc6529250abbdbf23afc2cb9ffc48` | [CONTRACT.md](https://github.com/nuxt-layers/authorisation/blob/606578c0c4dfc6529250abbdbf23afc2cb9ffc48/CONTRACT.md) |
-| caching | `951557e9422d896197339d1c8ab1858ab8050d3b` | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/951557e9422d896197339d1c8ab1858ab8050d3b/CONTRACT.md) |
-| clock | `6c52d96ae960a2c593d60f758b8530ae4d45163b` | [CONTRACT.md](https://github.com/nuxt-layers/clock/blob/6c52d96ae960a2c593d60f758b8530ae4d45163b/CONTRACT.md) |
-| configuration | `11a3be47e939964ed9c827240ee9a5dc80ed79ae` | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/11a3be47e939964ed9c827240ee9a5dc80ed79ae/CONTRACT.md) |
-| cryptographic | `a22f061aae206c504311371201d652353e0d150961278ef29024b197627cb9d5` | [CONTRACT.md](https://github.com/nuxt-layers/cryptographic/blob/a22f061aae206c504311371201d652353e0d150961278ef29024b197627cb9d5/CONTRACT.md) |
-| error-normalisation | `088f6c790af89357171481287700b4783a7ac263` | [CONTRACT.md](https://github.com/nuxt-layers/error-normalisation/blob/088f6c790af89357171481287700b4783a7ac263/CONTRACT.md) |
-| iam-integration | `80edd255dd30e2f67c6497efc345b709571617c1` | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/80edd255dd30e2f67c6497efc345b709571617c1/CONTRACT.md) |
-| integrations | `f35d1099298aae3d1a1c1d391f4c64486e66bbbf` | [CONTRACT.md](https://github.com/nuxt-layers/integrations/blob/f35d1099298aae3d1a1c1d391f4c64486e66bbbf/CONTRACT.md) |
-| scheduler | `1a46d28124fcab1cb50ef0d7bc7d8e6589c8c449` | [CONTRACT.md](https://github.com/nuxt-layers/scheduler/blob/1a46d28124fcab1cb50ef0d7bc7d8e6589c8c449/CONTRACT.md) |
-| theme-manager | `0decbacb1c8566ab4e1f9d0b784a27bf4c47115e` | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/0decbacb1c8566ab4e1f9d0b784a27bf4c47115e/CONTRACT.md) |
-| ui | `026bf19005e86bcf1496d7839c16570713aee17c` | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/026bf19005e86bcf1496d7839c16570713aee17c/CONTRACT.md) |
-| uuid-generator | `ea5f2d390a553a681f04fdc2988d8a438a3995d7` | [CONTRACT.md](https://github.com/nuxt-layers/uuid-generator/blob/ea5f2d390a553a681f04fdc2988d8a438a3995d7/CONTRACT.md) |
+| Entry | Verified reference |
+|---|---|
+| authorisation | [CONTRACT.md](https://github.com/nuxt-layers/authorisation/blob/master/CONTRACT.md) |
+| caching | [CONTRACT.md](https://github.com/nuxt-layers/caching/blob/master/CONTRACT.md) |
+| clock | [CONTRACT.md](https://github.com/nuxt-layers/clock/blob/master/CONTRACT.md) |
+| configuration | [CONTRACT.md](https://github.com/nuxt-layers/configuration/blob/master/CONTRACT.md) |
+| cryptographic | [CONTRACT.md](https://github.com/nuxt-layers/cryptographic/blob/master/CONTRACT.md) |
+| error-normalisation | [CONTRACT.md](https://github.com/nuxt-layers/error-normalisation/blob/master/CONTRACT.md) |
+| iam-integration | [CONTRACT.md](https://github.com/nuxt-layers/iam-integration/blob/master/CONTRACT.md) |
+| integrations | [CONTRACT.md](https://github.com/nuxt-layers/integrations/blob/master/CONTRACT.md) |
+| scheduler | [CONTRACT.md](https://github.com/nuxt-layers/scheduler/blob/master/CONTRACT.md) |
+| theme-manager | [CONTRACT.md](https://github.com/nuxt-layers/theme-manager/blob/master/CONTRACT.md) |
+| ui | [CONTRACT.md](https://github.com/nuxt-layers/ui/blob/master/CONTRACT.md) |
+| uuid-generator | [CONTRACT.md](https://github.com/nuxt-layers/uuid-generator/blob/master/CONTRACT.md) |
 
 ## Consumer contracts reviewed
 
 Informative record of the published consumer expectations checked for compatibility. They do not extend this contract.
 
-| Entry | Reviewed commit | Verified reference |
-|---|---|---|
-| accounting | `b5a84d8f3189e68114b5ca61f1160e1238c65774` | [CONTRACT.md](https://github.com/nuxt-layers/accounting/blob/b5a84d8f3189e68114b5ca61f1160e1238c65774/CONTRACT.md) |
-| assessment | `56fe92503831121d497e8fc285ab3842966a44f7` | [CONTRACT.md](https://github.com/nuxt-layers/assessment/blob/56fe92503831121d497e8fc285ab3842966a44f7/CONTRACT.md) |
-| asset | `219dd5f93a77edf1c06c781ed820bf530e623b8d` | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/219dd5f93a77edf1c06c781ed820bf530e623b8d/CONTRACT.md) |
-| attendance | `30e0b21448511631c71760e0cd5a47e801f14293` | [CONTRACT.md](https://github.com/nuxt-layers/attendance/blob/30e0b21448511631c71760e0cd5a47e801f14293/CONTRACT.md) |
-| authentication | `89af881802f06a67ba62cc1a63446ddcad4b1524` | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/89af881802f06a67ba62cc1a63446ddcad4b1524/CONTRACT.md) |
-| billing | `2c8375439dcfcaa888d18562685ace4822012c30` | [CONTRACT.md](https://github.com/nuxt-layers/billing/blob/2c8375439dcfcaa888d18562685ace4822012c30/CONTRACT.md) |
-| booking | `17675651c5c9c0adb3fce2a66e5a8b845af89373` | [CONTRACT.md](https://github.com/nuxt-layers/booking/blob/17675651c5c9c0adb3fce2a66e5a8b845af89373/CONTRACT.md) |
-| location | `205c3172fba25b7200353be24419016ea098352f` | [CONTRACT.md](https://github.com/nuxt-layers/location/blob/205c3172fba25b7200353be24419016ea098352f/CONTRACT.md) |
-| logging | `ade3a6e79ef6055025bcef91811aa21dfb2c312e24b239ec9981081b21179f66` | [CONTRACT.md](https://github.com/nuxt-layers/logging/blob/ade3a6e79ef6055025bcef91811aa21dfb2c312e24b239ec9981081b21179f66/CONTRACT.md) |
-| message-queue | `2ad327a98b583772390c6f720df25e43939e42a1` | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/2ad327a98b583772390c6f720df25e43939e42a1/CONTRACT.md) |
-| privacy | `d8afc4a1a4cd973998114051cb3998c3fefec901` | [CONTRACT.md](https://github.com/nuxt-layers/privacy/blob/d8afc4a1a4cd973998114051cb3998c3fefec901/CONTRACT.md) |
-| profile | `265785813129ae9cd4b729b4ce29c3efa4cf368f` | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/265785813129ae9cd4b729b4ce29c3efa4cf368f/CONTRACT.md) |
-| reporting | `5afdc406adc3e6da14e1dc16d2246330814cb626` | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/5afdc406adc3e6da14e1dc16d2246330814cb626/CONTRACT.md) |
-| temporal-gateway | `1ad2913f7569aeedda9f346dddff2d895f95afd2` | [CONTRACT.md](https://github.com/nuxt-layers/temporal-gateway/blob/1ad2913f7569aeedda9f346dddff2d895f95afd2/CONTRACT.md) |
+| Entry | Verified reference |
+|---|---|
+| accounting | [CONTRACT.md](https://github.com/nuxt-layers/accounting/blob/master/CONTRACT.md) |
+| assessment | [CONTRACT.md](https://github.com/nuxt-layers/assessment/blob/master/CONTRACT.md) |
+| asset | [CONTRACT.md](https://github.com/nuxt-layers/asset/blob/master/CONTRACT.md) |
+| attendance | [CONTRACT.md](https://github.com/nuxt-layers/attendance/blob/master/CONTRACT.md) |
+| authentication | [CONTRACT.md](https://github.com/nuxt-layers/authentication/blob/master/CONTRACT.md) |
+| billing | [CONTRACT.md](https://github.com/nuxt-layers/billing/blob/master/CONTRACT.md) |
+| booking | [CONTRACT.md](https://github.com/nuxt-layers/booking/blob/master/CONTRACT.md) |
+| location | [CONTRACT.md](https://github.com/nuxt-layers/location/blob/master/CONTRACT.md) |
+| logging | [CONTRACT.md](https://github.com/nuxt-layers/logging/blob/master/CONTRACT.md) |
+| message-queue | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/master/CONTRACT.md) |
+| privacy | [CONTRACT.md](https://github.com/nuxt-layers/privacy/blob/master/CONTRACT.md) |
+| profile | [CONTRACT.md](https://github.com/nuxt-layers/profile/blob/master/CONTRACT.md) |
+| reporting | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/master/CONTRACT.md) |
+| temporal-gateway | [CONTRACT.md](https://github.com/nuxt-layers/temporal-gateway/blob/master/CONTRACT.md) |
 
 ## Standards
 
-Normative where [CONTRACT.md](CONTRACT.md) names the format or target; otherwise informative. **Not retrieved in this review**: confirm each edition and applicability before relying on it. Listing a standard is not a claim of conformity or certification.
+Normative where [CONTRACT.md](CONTRACT.md) names the format or target; otherwise informative. Editions of ISO 8601, 31000, 37301 and 37302, WCAG 2.2, FIPS 180-4 and DMN 1.6 were checked by web search on 2026-12-23, and OWASP ASVS 5.0.0 was read at its source; the standard texts were not reviewed. The RFC and PostgreSQL entries were not checked. Confirm applicability before relying on any entry. Listing a standard is not a claim of conformity or certification.
 
 | Entry | Used for | Reference |
 |---|---|---|
@@ -113,8 +113,8 @@ Normative where [CONTRACT.md](CONTRACT.md) names the format or target; otherwise
 | OWASP ASVS 5.0.0 | Security verification level | [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0) |
 | PostgreSQL 18 | Persistence baseline | [PostgreSQL 18](https://www.postgresql.org/docs/18/) |
 | OMG DMN 1.6 | Optional decision interchange named by the design | [OMG DMN 1.6](https://www.omg.org/spec/DMN/1.6) |
-| ISO 37301:2021 | Compliance management (informative) | [ISO 37301:2021](https://www.iso.org/standard/75080.html) |
+| ISO 37301:2021 | Compliance management, with Amendment 1:2024 (informative) | [ISO 37301:2021](https://www.iso.org/standard/75080.html) |
 | ISO 37302:2025 | Compliance effectiveness (informative) | [ISO 37302:2025](https://www.iso.org/standard/37302) |
-| ISO 31000:2018 | Risk management (informative) | [ISO 31000:2018](https://www.iso.org/standard/31000) |
+| ISO 31000:2018 | Risk management; a revision is in draft (informative) | [ISO 31000:2018](https://www.iso.org/standard/31000) |
 
 Other external references named by the Legal Compliance conceptual design apply through that entry and are informative here.

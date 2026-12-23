@@ -266,6 +266,10 @@ type LegalTask = { name: 'legal-compliance.due-work' | 'legal-compliance.source-
   every: string; run(signal: AbortSignal): Promise<{ processed: number; failed: number; remaining: number }> }
 ```
 
+### Start-up and shutdown
+
+`createLegalCompliance` validates options, provider contract versions and the settings snapshot without network or database effects. Before admitting consequential operations the service checks migrations, clock, caller and access ports and selected providers, and reconciles held work and outstanding receipts; until then `readiness()` is not `ready` and affected operations are refused `dependency-unavailable`. `readiness()` never exposes legal dossier information. `stop` refuses new work, waits up to `graceMs` (default 10,000) for commands in flight, records checkpoints and releases leases and connections it holds; it does not close the supplied pool. Work whose outcome is unknown when the grace period ends is left for reconciliation and is never reported as failed. Calling `stop` again is harmless. An upgrade verifies preserved history before reopening; there is no automatic downgrade and an old lease is never replayed.
+
 ### Common types
 
 ```ts
@@ -302,7 +306,7 @@ type LegalCommandResult<T> =
   | { status: 'pending' | 'unknown'; operation: LegalRef; code?: ErrorCode }
 ```
 
-All objects are closed: unknown members are rejected `invalid-input`. `operationKey` is the command identity (the conceptual design's `commandId`): 1–128 printable ASCII characters, unique per installation and actor. `expectedRevision` is mandatory when an existing record is changed. `reason` is mandatory when the command changes legal authority (activate, withdraw, decide, authorise, release, close, verify).
+All objects are closed: unknown members are rejected `invalid-input`. `operationKey` is the command identity (the conceptual design's `commandId`): 1–128 printable ASCII characters, unique per installation and actor. `expectedRevision` is mandatory when an existing record is changed. `reason` is mandatory when the command changes legal authority (activate, withdraw, decide, authorise, release, close, verify), cancels or appeals a review, or cancels or retries work.
 
 ### Source and coverage records
 
@@ -944,21 +948,21 @@ Optional. Headless operation is complete without them. Disable by omitting the N
 export default defineNuxtConfig({ extends: ['@nuxt-layers/ui', '@nuxt-layers/theme-manager', '@nuxt-layers/legal-compliance/nuxt'] })
 ```
 
-| Page | Component | Shows and does |
-|---|---|---|
-| `/` | `LegalOverview` | Coverage, overdue and unassigned duties, hold gaps, review queue, freshness |
-| `/coverage` | `LegalCoverage` | Activity and jurisdiction facts, supported and excluded operations, evaluate, request review |
-| `/sources` | `LegalSources` | Filter, provenance and versions, propose, import, amend |
-| `/interpretations` | `LegalInterpretations` | Compare sources and dates, fact catalogue, rule editor, validate, simulate, activate, withdraw |
-| `/reviews` | `LegalReviewWorklist` | Cases, risk, deadlines, assignment, evidence, decision, sign-off, appeal |
-| `/reviewers` | `LegalReviewers` | Competence, mandate, expiry, conflicts, revocation |
-| `/obligations` | `LegalObligations` | Duty, owner, jurisdiction, due, evidence, submitted versus fulfilled, assign, close |
-| `/controls` | `LegalControlMap` | Obligation → control → owner → evidence table with history and gaps; optional equivalent graph; read-only map |
-| `/holds` | `LegalHolds` | Target, authority, legal state and per-custodian enforcement, request, review, release |
-| `/improvements` | `LegalImprovements` | Deficiencies, risk, corrective outcome, verification, management review |
-| `/reports` | `LegalReports` | As-of and known-at measures, coverage, preview, bounded export |
-| `/operations` | `LegalOperations` | Readiness, due work, receipt lag, quarantine, retry, reconcile, cancel |
-| `/settings` | `LegalSettings` | Effective values, origin, revision; operating profile selection |
+| Page | Component | Shows and does | Permissions |
+|---|---|---|---|
+| `/` | `LegalOverview` | Coverage, overdue and unassigned duties, hold gaps, review queue, freshness | `coverage.read`, `obligation.read`, `hold.read`, `review.read`, as applicable |
+| `/coverage` | `LegalCoverage` | Activity and jurisdiction facts, supported and excluded operations, evaluate, request review | `coverage.read`, `assess`, `review.request` |
+| `/sources` | `LegalSources` | Filter, provenance and versions, propose, import, amend | `source.read`, `source.propose` |
+| `/interpretations` | `LegalInterpretations` | Compare sources and dates, fact catalogue, rule editor, validate, simulate, activate, withdraw | `rule.read`, `rule.propose`, `rule.activate`, `review.*` as applicable |
+| `/reviews` | `LegalReviewWorklist` | Cases, risk, deadlines, assignment, evidence, decision, sign-off, appeal | `review.read`, `.request`, `.assign`, `.contribute`, `.decide` |
+| `/reviewers` | `LegalReviewers` | Competence, mandate, expiry, conflicts, revocation | `reviewer.manage` |
+| `/obligations` | `LegalObligations` | Duty, owner, jurisdiction, due, evidence, submitted versus fulfilled, assign, close | `obligation.read`, `.manage`; `receipt.submit` for an authorised source only |
+| `/controls` | `LegalControlMap` | Obligation → control → owner → evidence table with history and gaps; optional equivalent graph; read-only map | `control.read`, `.manage`; the map is read-only |
+| `/holds` | `LegalHolds` | Target, authority, legal state and per-custodian enforcement, request, review, release | `hold.read`, `.request`, `.decide` |
+| `/improvements` | `LegalImprovements` | Deficiencies, risk, corrective outcome, verification, management review | `improvement.read`, `.manage`, `review.decide` |
+| `/reports` | `LegalReports` | As-of and known-at measures, coverage, preview, bounded export | `assessment.read`, `report.read`, `export` |
+| `/operations` | `LegalOperations` | Readiness, due work, receipt lag, quarantine, retry, reconcile, cancel | `operations.read`, `.manage` |
+| `/settings` | `LegalSettings` | Effective values, origin, revision; operating profile selection | `settings.manage` and Configuration authority |
 
 Every component takes `client: LegalComplianceClient`, `selection: ScopeSelection`, `purpose: Code` and optional `locale`, `timeZone`; emits `navigate` `{ page: string; id?: string }` and `scope-change` `ScopeSelection`; exposes no slots. `LegalConditionPanel` is the embeddable contextual panel: props `client`, `purpose`, `query: ConstraintQuery`, `reviewHref?`; emits `change` with the `QueryResult<QualifiedConstraint>`. It shows reason, validity, required action and review link, never privileged content, and is not a permit.
 
@@ -1009,7 +1013,7 @@ On a 4 vCPU, 8 GiB service with provisioned PostgreSQL, 100,000 obligations, 10,
 
 ### Security, privacy and storage obligations
 
-Apply ASVS 5.0 Level 2, and Level 3 for critical actions. Treat sources, rules, demands, advice, facts and provider responses as untrusted: bounded parsing, no execution, provenance and licence checks, replay and self-approval protection. Store minimal references; never source records, credentials or unlicensed text. Data lives only in the PostgreSQL schema `legal_compliance` (the record classes above), with row security, encrypted transport and storage, and application-level protection where classification requires. No cookies or browser persistence. No automatic expiry without an approved schedule; missing disposition authority restricts deletion and raises the conflict, and never authorises unrestricted retention or access. The implementation publishes `STORAGE-REGISTER.md`.
+Apply ASVS 5.0 Level 2, and Level 3 for critical actions. Treat sources, rules, demands, advice, facts and provider responses as untrusted: bounded parsing, no execution, provenance and licence checks, replay and self-approval protection. Store minimal references; never source records, credentials or unlicensed text. Data lives only in the PostgreSQL schema `legal_compliance` (the record classes above), with row security, encrypted transport and storage, and application-level protection where classification requires. No cookies or browser persistence. No automatic expiry without an approved schedule; missing disposition authority restricts deletion and raises the conflict, and never authorises unrestricted retention or access. Tenant closure revokes ordinary access, keeps justified records under restricted custodian authority, disposes of the rest with a recorded outcome and leaves no cross-tenant reuse; backups expire under the approved schedule. The implementation publishes `STORAGE-REGISTER.md`.
 
 ### Acceptance
 
