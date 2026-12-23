@@ -256,7 +256,8 @@ A host must supply verified ports and scoped connections, register permissions a
 function createLegalCompliance<E>(options: LegalComplianceOptions<E>): LegalCompliance<E>
 
 interface LegalCompliance<E> extends LegalOperations<E>, LegalWorkerOperations<E> {
-  facets(resolveEvent: (context: Context | TransportContext) => Promise<E | null>): BookingLegalFacet & TransportLegalFacet
+  facets(resolveEvent: (context: Context | TransportContext | PrivacyBinding.Authority) => Promise<E | null>):
+    BookingLegalFacet & TransportLegalFacet & SchedulerLegalFacet & { privacy: PrivacyBinding.LegalPort }
   tasks(worker: E): readonly LegalTask[]
   readiness(): Promise<Readiness>
   stop(input?: { graceMs?: number }): Promise<void>
@@ -793,6 +794,8 @@ Search receives only public source-catalogue metadata and explicitly authorised 
 
 These three sections are the surface published as `1.0.0-target`. Their names, signatures and behaviour are unchanged. They are projections of the native operations, obtained with `legal.facets(resolveEvent)`; `resolveEvent` returns the trusted event for a context, and a context whose scope or actor differs from what the ports resolve is refused.
 
+Later additive bindings are specified at the end of this document: [Storage](#storage-disposal-and-hold-qualification-files-2), [Policy](#policy-custodian-binding-compatibility-1), [Scheduler](#scheduler-target-binding) and [Privacy](#privacy-legal-qualification-binding-target-additive). The same `facets` result carries the Scheduler and `privacy` members.
+
 ## Common boundary
 
 ```ts
@@ -824,7 +827,6 @@ interface BookingLegalFacet {
 ```
 
 Requires assess and authorised jurisdiction/activity/subject evidence, exact time and purpose; only current qualified source rule revision and coverage may establish permitted or confirmed non-applicability. Unknown coverage, disputed obligation, stale legal interpretation or hold blocks affected operation/disposal. Legal Compliance owns legal interpretation, constraints and holds; Booking enforces applicable booking rules, no inferred blanket consumer-law exception or execution permit. Qualified constraint is not IAM or workflow approval. Verify unknown jurisdiction, changed rule, historical result, release/hold conflict and missing evidence.
-
 
 ## Message Queue target binding (version 1)
 
@@ -1021,14 +1023,15 @@ A conforming implementation demonstrates, with real PostgreSQL and conforming pr
 
 ### Outstanding reconciliation
 
-Unpublished providers, depended on through the ports above: a general IAM `resolveCaller`/`decide`, Verification, Workflow, a general Scheduler registration, Search, Integrations connectivity, Localisation and Export. Published consumer ports not yet confirmed by their owners: each row of *Adapting consumer ports*. Consumers that declare a Legal Compliance dependency and publish no receiving type reconcile against this contract when they next change.
+Unpublished providers, depended on through the ports above: a general IAM `resolveCaller`/`decide`, Verification, Workflow, a general Scheduler registration, Search, Integrations connectivity, Localisation and Export. Published consumer ports not yet confirmed by their owners: each row of *Adapting consumer ports*. The Policy, Scheduler and Privacy bindings below are also unconfirmed: the matching types are not yet in those owners' contracts. Consumers that declare a Legal Compliance dependency and publish no receiving type reconcile against this contract when they next change.
 
 ## Storage disposal and hold qualification (Files 2)
 
 The existing ConstraintQuery/QualifiedConstraint supplies the required legal projection for Storage, including true installation scope. Query exact source object/resource, owner, operation dispose/restrict/recover, current qualified instant, activity, applicable jurisdiction and current fact evidence. Only permitted or positively established not-applicable with complete current coverage, holdActive false, no conflicting restriction and effective interval covering effect maps to holdOutcome clear; restrictions or active hold map held/blocked, unknown, stale or missing coverage maps unknown. Effective.end bounds validity. Preserve reference, revision, rule/hold refs and applicable retention/requirement evidence; sources translate retentionBounds against qualified reference date, never against guessed dates. DisposalInstruction remains source-owned, must bind same object, operation and current policy revision, validate procedure/evidence and both Privacy and Legal Compliance constraints. Legal Compliance does not order object removal or certify erasure; Storage returns qualified stages; owner reconciles independent backups and restoration exclusions. A release of hold is not disposal authorisation by itself. Prior consumer facets unchanged.
 
-
 ## Policy custodian binding (compatibility 1)
+
+This binding is made by the host: the package exports no Policy type and takes no Policy dependency.
 
 Policy's approved owner boundary includes source-authenticated custodial dispositions, including qualified hold and release. Legal Compliance is the specialist authority, not the owner of Policy's records. Dispatched instructions use Policy's existing applyCustodialInstruction; its input/output shapes are shared as structural target types only:
 
@@ -1053,7 +1056,6 @@ interface SchedulerLegalFacet {
 }
 ```
 This target alias projects the same Legal Compliance qualification engine and scope/operation binding as qualifyTransportConstraint; for disposition subject to a reservation use the existing reserve/admit/record disposition lifecycle with exact Scheduler target/action, never treat qualification as permission to bypass a required reservation. All existing public methods remain unchanged.
-
 
 ## Privacy legal qualification binding (target, additive)
 
