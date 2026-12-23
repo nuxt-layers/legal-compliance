@@ -1022,3 +1022,19 @@ Unpublished providers, depended on through the ports above: a general IAM `resol
 ## Storage disposal and hold qualification (Files 2)
 
 The existing ConstraintQuery/QualifiedConstraint supplies the required legal projection for Storage, including true installation scope. Query exact source object/resource, owner, operation dispose/restrict/recover, current qualified instant, activity, applicable jurisdiction and current fact evidence. Only permitted or positively established not-applicable with complete current coverage, holdActive false, no conflicting restriction and effective interval covering effect maps to holdOutcome clear; restrictions or active hold map held/blocked, unknown, stale or missing coverage maps unknown. Effective.end bounds validity. Preserve reference, revision, rule/hold refs and applicable retention/requirement evidence; sources translate retentionBounds against qualified reference date, never against guessed dates. DisposalInstruction remains source-owned, must bind same object, operation and current policy revision, validate procedure/evidence and both Privacy and Legal Compliance constraints. Legal Compliance does not order object removal or certify erasure; Storage returns qualified stages; owner reconciles independent backups and restoration exclusions. A release of hold is not disposal authorisation by itself. Prior consumer facets unchanged.
+
+
+## Policy custodian binding (compatibility 1)
+
+Policy's approved owner boundary includes source-authenticated custodial dispositions, including qualified hold and release. Legal Compliance is the specialist authority, not the owner of Policy's records. Dispatched instructions use Policy's existing applyCustodialInstruction; its input/output shapes are shared as structural target types only:
+
+~~~ts
+import type { CustodialInstruction, Disposition as PolicyDisposition, Result } from '@nuxt-layers/policy'
+export interface PolicyCustodian<C> {
+  applyCustodialInstruction(c:C,input:CustodialInstruction):Promise<Result<PolicyDisposition>>
+}
+~~~
+
+Map the qualified hold or release to the exact scoped Policy record/revision. instructionId identifies the stable source instruction and revision, issuer identifies the authenticated Legal Compliance source, issuerEvidence is the current qualified decision reference, basis is the scoped hold/disposition authority reference, and expiresAt only caps valid instruction use; it never silently releases an existing hold. Release must identify the original instruction and current authority. Only applied with the matching receipt confirms Policy's local enforcement; restricted, refused and unknown retain a gap. No source legal assertion or browser status overrides local scope, rule, record revision or evidence checks.
+
+For archive/erase involving irreversible disposal, use the existing native reservation/admission/receipt interfaces. Policy supplies its local fence, exact target/revision, constraint revision, dispositionAuthority, action and stable requestId through DispositionBinding; use reserveDisposition, admitDisposition, cancelDisposition and recordDispositionReceipt as specified above. Legal Compliance independently verifies the scope and current constraints; Policy holds its owner-local fence through the admitted action and records the outcome before retrying. A hold/release message is not authority to destroy; expired, superseded, unqualified or intersecting unadmitted reservation refuses destruction. No synchronous reverse call to a Policy mutation, no claim of distributed atomicity. Source authority does not require a reverse package import; the trusted host binds the independently available reservation contract for the selected destructive mode only. Policy native reads/evaluation and non-destructive operations remain independent.
