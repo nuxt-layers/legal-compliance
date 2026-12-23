@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "artefact": "legal-compliance",
+  "requirements": [
+    {
+      "id": "application-postgresql",
+      "kind": "database",
+      "port": "pool",
+      "contract": "CONTRACT.md",
+      "compatibility": "PostgreSQL 18; pg-compatible pool; owned schema legal_compliance with separate migration, runtime and diagnostic roles, row security and tenant containment; recovery point at most 15 minutes and recovery time at most 4 hours",
+      "optional": false,
+      "failureBehavior": "No ephemeral substitution; refuse affected operations as unavailable and report uncertain commitments for reconciliation."
+    },
+    {
+      "id": "host-utc-assurance",
+      "kind": "utc-synchronisation",
+      "port": "readTime",
+      "contract": "CONTRACT.md",
+      "compatibility": "UTC synchronisation with separate assurance evidence for each reading; host-supplied, with no direct time-protocol client in Legal Compliance",
+      "optional": false,
+      "failureBehavior": "Refuse consequential assessments, hold decisions and dispositions as time-unavailable; never release preservation."
+    }
+  ]
+}
