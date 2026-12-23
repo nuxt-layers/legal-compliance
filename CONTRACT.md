@@ -1049,3 +1049,47 @@ interface SchedulerLegalFacet {
 }
 ```
 This target alias projects the same Legal Compliance qualification engine and scope/operation binding as qualifyTransportConstraint; for disposition subject to a reservation use the existing reserve/admit/record disposition lifecycle with exact Scheduler target/action, never treat qualification as permission to bypass a required reservation. All existing public methods remain unchanged.
+
+
+## Privacy legal qualification binding (target, additive)
+
+The existing qualified-constraint, rule-qualification and hold-instruction contracts provide this server-only projection from the composed Legal Compliance service. The consumer binds the projection to its LegalPort. It uses the same qualified assessment and hold records; no new policy engine or HTTP route. Map scope/controller/activity/operation/jurisdictions/categories/purpose/effective time/recipient and evidence to the actual qualified assessment and constraint query. All inputs must be currently attributed; unknown, obsolete, disputed or incomplete coverage returns unknown, not permissive/non-applicable. Deadline and retention bounds are absolute UTC instants calculated by Legal Compliance from the applicable jurisdiction, trigger and qualified rule (including lawful pauses/extensions); if a required fact is missing refuse qualification. Rule references and exceptions name the actual current legal requirements; a condition does not itself grant IAM or procedure authority. A verified empty hold list is permitted only after complete current coverage of the exact custodian target and disposition. A hold projection contains Legal Compliance's instruction only, not Privacy's owner enforcement state. Release of one hold does not release another. Apply the existing disposition reservation/admit/receipt contract with the actual custodian's fence and restriction ordering for irreversible effect; never infer effect from reservation, due date or absence of response.
+
+The following structural types are owned by this provider's public contract and need no reverse dependency on Privacy. Bind the declared facet to Privacy's matching consumer port. No context field is a credential: re-establish and check registered caller/workload, precise purpose, scope, resource, revision and expiry at the provider boundary. Reference revision is source-owned and opaque; UTC time is canonical. A verified result establishes only the observed provider fact (including verified negative states); expired, incomplete or contradictory results cannot support positive downstream use. All proposed exports are target specifications and do not claim implementation, operational acceptance or release. Existing signatures and compatibility versions remain unchanged; no alternate production fallback.
+
+```ts
+export namespace PrivacyBinding {
+  export type Identifier = string
+  export type Instant = string
+  export type Scope = { installationId: Identifier; kind: 'installation' }
+    | { installationId: Identifier; kind: 'tenant'; tenantId: Identifier; ownerGroupId: Identifier }
+  export type SourceRef = { owner: string; type: string; id: Identifier; scope: Scope; revision?: string }
+  export type Authority = { scope: Scope; controller: SourceRef; actor: SourceRef;
+    purpose: string; assurance?: SourceRef; correlationId: Identifier; deadline: Instant;
+    kind: 'person'|'representative'|'guest'|'workload'|'public-intake'; proof?: SourceRef }
+  export type ExternalResult<T> = { status:'verified'; value:T; source:SourceRef;
+    observedAt:Instant; validUntil:Instant; revision:string } |
+    { status:'refused'|'unknown'|'unavailable'; code:string }
+  export type CopyKind = 'live'|'replica'|'index'|'cache'|'backup'|'processor'
+  export type TargetScope = { subject?: SourceRef; subjectClass?: string; activityRef: SourceRef;
+    categories: readonly string[]; targets: readonly SourceRef[]; copyKinds: readonly CopyKind[] }
+  export type Disposition = 'review'|'retain'|'restrict'|'anonymise'|'erase'
+  export type LegalRequest = { controller:SourceRef; activity:SourceRef; operation:string;
+    jurisdictions:readonly SourceRef[]; categories:readonly string[]; purpose:string;
+    effectiveAt:Instant; evidence:readonly SourceRef[]; target?:TargetScope; recipient?:SourceRef;
+  receivedAt?:Instant; triggerAt?:Instant; deadlineChange?:SourceRef }
+  export type LegalQualification = { permitted:'permitted'|'restricted'|'not-applicable';
+    conditions:readonly SourceRef[]; prohibitions:readonly SourceRef[];
+    exceptions:readonly SourceRef[]; procedureRefs:readonly SourceRef[];
+    deadline?:Instant; earliestRetention?:Instant; latestRetention?:Instant; reviewAt?:Instant }
+  export type QualifiedHold = {ruleRef:SourceRef; ownerRef:SourceRef; targetScope:TargetScope;
+    instructionRef:SourceRef; startAt:Instant; reviewAt:Instant; releasedAt?:Instant}
+  export interface LegalPort {
+    qualify(c:Authority,x:LegalRequest):Promise<ExternalResult<LegalQualification>>
+    holds(c:Authority,x:{target:TargetScope; action:Disposition; at:Instant}):
+      Promise<ExternalResult<readonly QualifiedHold[]>>
+  }
+}
+```
+
+The composed provider exposes the matching PrivacyBinding interface via its server-only `privacy` facet (or typed binding adapter for direct-source composition). Only authorised registered owner operations are admitted. Provider-specific data and receipts remain provider-owned; mapping must preserve all negative and uncertain outcomes. Independent substitutes assert exact reference/scope/identity, refusal, stale/unknown evidence and idempotency where applicable; production activation requires accepted compatible implementation and evidence.
