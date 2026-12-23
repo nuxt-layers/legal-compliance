@@ -212,6 +212,38 @@ Legal Compliance owns the information it supplies and never calls back into a co
 | Message Queue (relay) | Committed events | `events.relay` | Events stay in the outbox | At least once; per resource revision |
 | Reporting, Search, Help, Logging, Observability, Notifications | Report source, search projection, help, diagnostics, signals, notice events | Reauthorised on each use | Native queries and views continue | No reverse dependency |
 
+Interface identifiers declared in `capability.json` resolve as follows.
+
+| Identifier | Public surface |
+|---|---|
+| `obligation-definition` | `registerObligation`, `reassessRequirements`, `listObligations`, `getObligation`, `assignObligation`, `closeObligation` |
+| `applicability-assessment` | `evaluateApplicability`, `getAssessment`, `listAssessments`, `requalifyFromEvent` |
+| `qualified-constraint` | `getQualifiedConstraints` and the [published consumer facets](#published-consumer-facets) |
+| `control-mapping` | `mapControl`, `reviseControl`, `listControls`, `getControl`, `recordControlReceipt`, `recordFilingOutcome` |
+| `obligation-review` | The review operations, `recordManagementReview` |
+| `source-register` | `proposeSource`, `reviseSource`, `listSources`, `getSource`, `importSourceCandidates` |
+| `coverage-profile` | `describeCoverage`, `listCoverageGaps`, operating profile operations |
+| `rule-qualification` | Fact, interpretation and rule operations: `declareFactDefinition` to `simulateRule`, `activateRule`, `withdrawRule` |
+| `legal-review` | `submitReview` to `appealDecision`, `manageReviewerQualification`, `listReviewerQualifications` |
+| `hold-instruction` | Hold and disposition operations: `requestHold` to `recordHoldReceipt` |
+| `control-evidence` | `recordControlReceipt`, `recordFilingOutcome` |
+| `improvement-management` | `submitException`, `recordCorrectiveOutcome`, `verifyEffectiveness`, `listImprovements`, `recordManagementReview` |
+| `policy-control-map` | `getPolicyControlMap`, `getMapHistory` |
+| `legal-compliance-http` | [HTTP and client](#http-and-client) |
+| `legal-compliance-events` | [Events](#events), `claimCommittedEvents`, `acknowledgeEventHandoff` |
+| `legal-compliance-errors` | [Errors](#errors) |
+| `legal-compliance-settings` | [Settings](#settings) |
+| `legal-compliance-tasks` | `tasks`, the work and reconciliation operations |
+| `legal-compliance-presentation` | [Screens](#screens) |
+| `help-resources` | Help contribution of the `./nuxt` entry |
+| `internationalisation-resources` | `./i18n/en-GB.json` |
+| `report-source` | `queryReportSource` |
+| `source-projection` | [Search, report, privacy and help contributions](#search-report-privacy-and-help-contributions) |
+| `evidence-assertions` | `claimAuditAssertions`, `recordAuditReceipt` |
+| `privacy-custodian` | `discoverOwnedInformation`, `applyDisposition` |
+| `operational-signals` | `readiness`, `getHealth`, [Accountability and diagnostics](#accountability-and-diagnostics) |
+| `legal-compliance-portability` | `exportSnapshot`, `getExport` |
+
 ### Consumer obligations
 
 A consumer must pass server-established scope, actor and purpose; treat every answer other than a current `permitted` or `not-applicable` as blocking the affected action; re-query before a consequential or irreversible commit, never relying on a stored or cached favourable answer; honour holds in its own transaction; report actual custody, control and disposition outcomes with `receipt.submit`; and never present `unknown` as `false`, `permitted` or "compliant".
