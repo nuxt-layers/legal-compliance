@@ -9,51 +9,303 @@
       "capability": "LegalCompliance",
       "contractVersion": "1",
       "interfaces": [
-        "obligation-definition", "applicability-assessment", "qualified-constraint", "control-mapping", "obligation-review",
-        "source-register", "coverage-profile", "rule-qualification", "legal-review", "hold-instruction", "control-evidence",
-        "improvement-management", "policy-control-map", "legal-compliance-http", "legal-compliance-events", "legal-compliance-errors",
-        "legal-compliance-settings", "legal-compliance-tasks", "legal-compliance-presentation", "help-resources",
-        "internationalisation-resources", "report-source", "source-projection", "evidence-assertions", "privacy-custodian",
-        "operational-signals", "legal-compliance-portability"
+        "obligation-definition",
+        "applicability-assessment",
+        "qualified-constraint",
+        "control-mapping",
+        "obligation-review",
+        "source-register",
+        "coverage-profile",
+        "rule-qualification",
+        "legal-review",
+        "hold-instruction",
+        "control-evidence",
+        "improvement-management",
+        "policy-control-map",
+        "legal-compliance-http",
+        "legal-compliance-events",
+        "legal-compliance-errors",
+        "legal-compliance-settings",
+        "legal-compliance-tasks",
+        "legal-compliance-presentation",
+        "help-resources",
+        "internationalisation-resources",
+        "report-source",
+        "source-projection",
+        "evidence-assertions",
+        "privacy-custodian",
+        "operational-signals",
+        "legal-compliance-portability"
       ]
     }
   ],
   "requires": [
-    { "capability": "IamIntegration", "contractVersion": null, "contractStatus": "unpublished", "optional": false, "interfaces": ["caller-resolution", "access-decision-port"], "purpose": "Trusted caller, scope and current access decision through host ports." },
-    { "capability": "Clock", "contractVersion": "^1", "optional": false, "interfaces": ["current-time", "temporal-validation", "temporal-arithmetic"], "purpose": "Qualified time, legal dates and deadlines." },
-    { "capability": "UuidGenerator", "contractVersion": "^1", "optional": false, "interfaces": ["generate-uuid"], "purpose": "Stable owned identifiers." },
-    { "capability": "Cryptographic", "contractVersion": "^1", "optional": false, "interfaces": ["content-digests"], "purpose": "Canonical content commitments." },
-    { "capability": "ErrorNormalisation", "contractVersion": "^1", "optional": false, "interfaces": ["normalise-error"], "purpose": "Safe projection of the error catalogue." },
-    { "capability": "Audit", "contractVersion": "^1", "optional": false, "interfaces": ["evidence-intake"], "purpose": "Independent custody of source assertions." },
-    { "capability": "Cryptographic", "contractVersion": "^1", "optional": true, "interfaces": ["authenticated-encryption"], "purpose": "Protection of classified content." },
-    { "capability": "Configuration", "contractVersion": "^2", "optional": true, "interfaces": ["setting-declaration", "effective-settings"], "purpose": "Governed settings." },
-    { "capability": "Verification", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["qualified-finding"], "purpose": "Legally decisive verified claims." },
-    { "capability": "Scheduler", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["schedule-registration", "occurrence-dispatch"], "purpose": "Unattended due work; only a Booking-facing facet is published." },
-    { "capability": "Workflow", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["approval-outcome"], "purpose": "Mandated procedure completion." },
-    { "capability": "Search", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["search-query"], "purpose": "Reusable free-text discovery." },
-    { "capability": "UI", "contractVersion": "^1", "optional": true, "interfaces": ["component-library"], "purpose": "Optional screens." },
-    { "capability": "SemanticPresentationTheme", "contractVersion": "^1", "optional": true, "interfaces": ["effective-theme"], "purpose": "Theme for optional screens." },
-    { "capability": "Caching", "contractVersion": "^1", "optional": true, "interfaces": ["cache-read", "cache-write"], "purpose": "Derived acceleration." },
-    { "capability": "Integrations", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["provider-operation"], "purpose": "External feeds and exchange." },
-    { "capability": "Localisation", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["translation-handoff"], "purpose": "Non-authoritative translation." },
-    { "capability": "Export", "contractVersion": null, "contractStatus": "unpublished", "optional": true, "interfaces": ["render-document"], "purpose": "Formatted rendering." }
+    {
+      "capability": "IamIntegration",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": false,
+      "interfaces": [
+        "caller-resolution",
+        "access-decision-port"
+      ],
+      "purpose": "Trusted caller, scope and current access decision through host ports."
+    },
+    {
+      "capability": "Clock",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-validation",
+        "temporal-arithmetic"
+      ],
+      "purpose": "Qualified time, legal dates and deadlines."
+    },
+    {
+      "capability": "UUIDGenerator",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Stable owned identifiers."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "content-digests"
+      ],
+      "purpose": "Canonical content commitments."
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Safe projection of the error catalogue."
+    },
+    {
+      "capability": "Audit",
+      "contractVersion": "^1",
+      "optional": false,
+      "interfaces": [
+        "evidence-intake"
+      ],
+      "purpose": "Independent custody of source assertions."
+    },
+    {
+      "capability": "Cryptographic",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "authenticated-encryption"
+      ],
+      "purpose": "Protection of classified content."
+    },
+    {
+      "capability": "Configuration",
+      "contractVersion": "^2",
+      "optional": true,
+      "interfaces": [
+        "setting-declaration",
+        "effective-settings"
+      ],
+      "purpose": "Governed settings."
+    },
+    {
+      "capability": "Verification",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "qualified-finding"
+      ],
+      "purpose": "Legally decisive verified claims."
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "Unattended due work; only a Booking-facing facet is published."
+    },
+    {
+      "capability": "Workflow",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "approval-outcome"
+      ],
+      "purpose": "Mandated procedure completion."
+    },
+    {
+      "capability": "Search",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "search-query"
+      ],
+      "purpose": "Reusable free-text discovery."
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Optional screens."
+    },
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Theme for optional screens."
+    },
+    {
+      "capability": "Caching",
+      "contractVersion": "^1",
+      "optional": true,
+      "interfaces": [
+        "cache-read",
+        "cache-write"
+      ],
+      "purpose": "Derived acceleration."
+    },
+    {
+      "capability": "Integrations",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "provider-operation"
+      ],
+      "purpose": "External feeds and exchange."
+    },
+    {
+      "capability": "Localisation",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "translation-handoff"
+      ],
+      "purpose": "Non-authoritative translation."
+    },
+    {
+      "capability": "Export",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "render-document"
+      ],
+      "purpose": "Formatted rendering."
+    }
   ],
-  "publicExports": [".", "./contracts", "./client", "./http", "./relay", "./migrate", "./errors", "./settings", "./testing", "./capability", "./i18n/en-GB.json", "./nuxt"],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./client",
+    "./http",
+    "./relay",
+    "./migrate",
+    "./errors",
+    "./settings",
+    "./testing",
+    "./capability",
+    "./i18n/en-GB.json",
+    "./nuxt"
+  ],
   "ports": [
-    { "port": "pool", "optional": false, "purpose": "Scoped PostgreSQL runtime database." },
-    { "port": "resolveCaller", "optional": false, "purpose": "Verified human or service caller." },
-    { "port": "resolveProducer", "optional": false, "purpose": "Verified source, custodian or worker." },
-    { "port": "resolveScope", "optional": false, "purpose": "Trusted scope and owning group." },
-    { "port": "decide", "optional": false, "purpose": "Current access decision, failing closed." },
-    { "port": "readTime", "optional": false, "purpose": "Time with assurance evidence." },
-    { "port": "cryptography", "optional": false, "purpose": "Digest policy and authority inputs." },
-    { "port": "audit", "optional": false, "purpose": "Independent evidence custody." },
-    { "port": "clock", "optional": true, "purpose": "Clock port; system clock by default." },
-    { "port": "procedures", "optional": true, "purpose": "Mandated procedure completion evidence." },
-    { "port": "findings", "optional": true, "purpose": "Current verification findings." },
-    { "port": "scheduler", "optional": true, "purpose": "Due-work registration in unattended mode." },
-    { "port": "cache", "optional": true, "purpose": "Derived acceleration." },
-    { "port": "diagnostics", "optional": true, "purpose": "Bounded diagnostic facts." },
-    { "port": "measurements", "optional": true, "purpose": "Bounded operational signals." }
+    {
+      "port": "pool",
+      "optional": false,
+      "purpose": "Scoped PostgreSQL runtime database."
+    },
+    {
+      "port": "resolveCaller",
+      "optional": false,
+      "purpose": "Verified human or service caller."
+    },
+    {
+      "port": "resolveProducer",
+      "optional": false,
+      "purpose": "Verified source, custodian or worker."
+    },
+    {
+      "port": "resolveScope",
+      "optional": false,
+      "purpose": "Trusted scope and owning group."
+    },
+    {
+      "port": "decide",
+      "optional": false,
+      "purpose": "Current access decision, failing closed."
+    },
+    {
+      "port": "readTime",
+      "optional": false,
+      "purpose": "Time with assurance evidence."
+    },
+    {
+      "port": "cryptography",
+      "optional": false,
+      "purpose": "Digest policy and authority inputs."
+    },
+    {
+      "port": "audit",
+      "optional": false,
+      "purpose": "Independent evidence custody."
+    },
+    {
+      "port": "clock",
+      "optional": true,
+      "purpose": "Clock port; system clock by default."
+    },
+    {
+      "port": "procedures",
+      "optional": true,
+      "purpose": "Mandated procedure completion evidence."
+    },
+    {
+      "port": "findings",
+      "optional": true,
+      "purpose": "Current verification findings."
+    },
+    {
+      "port": "scheduler",
+      "optional": true,
+      "purpose": "Due-work registration in unattended mode."
+    },
+    {
+      "port": "cache",
+      "optional": true,
+      "purpose": "Derived acceleration."
+    },
+    {
+      "port": "diagnostics",
+      "optional": true,
+      "purpose": "Bounded diagnostic facts."
+    },
+    {
+      "port": "measurements",
+      "optional": true,
+      "purpose": "Bounded operational signals."
+    }
   ]
 }
